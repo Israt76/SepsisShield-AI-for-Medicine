@@ -44,7 +44,7 @@ Run `python study/make_report.py final` and `python tools/report/study_summary.p
 
 ## Provenance and attribution
 
-This is a sanitized export after evaluation. Public tags reconstruct the protected source snapshots for the freeze checks. Their timestamps cannot establish pre-registration. The original private tagged commits were `f641157` (protocol), `e8dfd6e` (provenance), `55ecebe` (timing correction), and `c9f80b9` (final freeze). Frozen documents describe the private source repository, including its 52 real demo patients. The public release contains aggregate results, fitted models and synthetic demo inputs only.
+This is a sanitized export after evaluation. Public tags reconstruct the protected source snapshots for the freeze checks. Their timestamps cannot establish pre-registration. The original private tagged commits were `f641157` (protocol), `e8dfd6e` (provenance), `55ecebe` (timing correction), and `c9f80b9` (final freeze). The original annotated tag objects for the protocol (`8577123`, tagger time 2026-12-01 22:27 ET) and the provenance amendment (`32ba441`, 2026-12-02 09:17 ET) predate the first full-cohort run (11:08 ET, run log). Tagger times are self-reported, so they support but do not prove this ordering. The private repository can be shown on request. Frozen documents describe the private source repository, including its 52 real demo patients. The public release contains aggregate results, fitted models and synthetic demo inputs only.
 
 Research by Israt Jahan Aunika. The model uses LightGBM and scikit-learn isotonic calibration. The utility implementation follows the Challenge scoring convention. Dependency versions are in requirements.txt. Code is MIT licensed. Data licenses apply separately.
 

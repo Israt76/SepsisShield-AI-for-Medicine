@@ -8,6 +8,8 @@ The temporal comparator uses the previous 12 observed values for each vital and 
 
 ## Interpreting uncertainty
 
+Use the stored threshold in `models/config.json` exactly. It is 0.030000000000000002. Isotonic calibration creates ties at 0.03. Rounding the threshold to 0.03 would add 523 alerts on the 309,270 unmodified test hours. Both the private archive and the sanitized reconstruction produced 40,010 alert hours with the stored threshold.
+
 Intervals resample patients contributing to each endpoint, keeping their hours and fault scenarios together. The six pooled contrasts all had zero bootstrap draws crossing zero in the opposite direction. The frozen code records an empirical two-sided p of zero in this case. The probability is unresolved below the simulation resolution. As a numerical check, adding one to each tail count and denominator yields a two-sided estimate of 2/1,001 and a conservative six-comparison upper bound of 12/1,001, below 0.05. This post-run check does not change the frozen decision rule.
 
 The observed H1 difference exceeded the five-point practical threshold. Its interval includes differences smaller than five points. H3 and H4 use point-estimate criteria. The eICU withholding interval of 0.90%–1.75% overlaps the 0.92% limit. Passing the H4 tolerance does not establish statistical equivalence.

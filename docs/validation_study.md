@@ -28,6 +28,16 @@ V1 left 3,619 danger hours without a new flag. Coverage depended on the fault. O
 
 V1 flagged 5.91% of unchanged control windows versus 5.14% of all unmodified hours. Neither the twofold control limit nor the rule against an inferior pooled comparison was triggered. Burden matching was approximate. The final provenance and timeout policies flagged 7.16 and 7.23 hours per 100.
 
+## Development audit of the earlier benchmark
+
+These analyses used validation patients only and ran before the final freeze. They re-examine the four accidental fault types behind the earlier 95.4% result with the frozen detector.
+
+The detector flagged 3,231/3,370 danger hours. For 1,252 of them a range check fired at that hour. Another 1,629 were flagged only because a warning from an earlier hour was still active. The earlier headline therefore rested mostly on range checks and the six-hour warning window. After lab unit errors, 147/268 danger hours in the 48 hours after the fault window carried no warning. This agrees with the code-reading finding, made before any study data were processed, that motivated the provenance variants.
+
+The frozen-feed rule requires eight identical hours of heart rate, systolic pressure and respiratory rate. On unmodified validation records, three identical hours of all three occurred in 0.0013% of hours and four never occurred. The rule flagged 94/209 frozen-feed danger hours. The earlier frozen-feed corruption also wrote values into 19,946 of 86,468 changed cells that had no recorded measurement. The new fault suite only alters recorded values. A shorter frozen-feed rule was not evaluated, because changing the detector after this audit would require a new frozen evaluation.
+
+The withholding blood-pressure rule (diastolic at or above systolic, or mean more than 5 mmHg above systolic) fired on 118 of 156,913 unmodified hours (17 and 105 hours by component) and alone explained 12.0% of withheld hours. Mean pressure more than 5 mmHg below diastolic, which v1 treats only as a soft warning, appeared in 332 hours. Such combinations are compatible with readings taken at different times or by different devices; the hourly data do not record the device. Integrity checks gave identical results for 200 validation patients processed jointly or one at a time, and hour indices were contiguous for all 40,336 patients.
+
 ## External transfer
 
 The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals.

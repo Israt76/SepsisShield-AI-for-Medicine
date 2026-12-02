@@ -38,6 +38,8 @@ Run `python reproduce.py` in a disposable, full clone. It downloads 40,336 indiv
 
 The comparison ignores runtime and the reconstructed freeze commit ID. Platform-dependent numerical differences cause a visible failure for inspection. Undefined rates in the frozen Python JSON outputs are NaN. Score thresholds and the timeout are selected on the validation split. The split seed is 0, sample seed 7, injection seeds 20261201 and 20261202, and patient-bootstrap seed 20261204. See [configuration](study/protocol_config.json).
 
+After a full run, `python audit_primary.py` independently groups the locally generated hourly decisions by patient and method, regenerates the bootstrap draws, and checks all six paired primary intervals. The [source map](source_map.json) lists the private and public commit IDs and protected Git blob IDs cross-checked during export.
+
 Run `python study/make_report.py final` and `python tools/report/study_summary.py` to regenerate the tables. The PDF additionally requires `reportlab==4.4.6` and `python tools/report/study_pdf.py`.
 
 ## Provenance and attribution

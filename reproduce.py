@@ -52,6 +52,8 @@ def main():
             run("study/eicu.py "+variant)
             run("study/run_eicu.py "+variant)
     verify()
+    if not args.compare:
+        run("audit_primary.py")
 
 
 if __name__=="__main__":

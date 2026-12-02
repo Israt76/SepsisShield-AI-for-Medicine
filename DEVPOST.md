@@ -14,6 +14,8 @@ Eight simulated faults altered existing observations on 3,086 PhysioNet test pat
 
 The reference newly flagged 816/4,435 danger hours (18.4%) versus 546/4,435 (12.3%) for the validation-selected temporal baseline. The paired difference was +6.09 percentage points (95% patient-bootstrap CI +3.82 to +8.27). The six-comparison Holm criterion passed. The remaining 3,619 hours received no new flag. The temporal baseline performed better on wrong-patient substitutions.
 
+A development audit, on validation patients and before the final freeze, re-examined the earlier 95.4% result. Of 3,231 caught danger hours, 1,252 had a range check firing that hour and 1,629 were caught only by a still-active six-hour warning. After lab unit errors, 147/268 later danger hours carried no warning.
+
 Provenance warnings covered 77,182/320,387 feature-contaminated hours versus 74,336 for the matched 13-hour timeout. The difference was +0.89 points (95% CI +0.64 to +1.16). On unmodified records they flagged 7.16 and 7.23 hours per 100. The stricter policy withheld 88/4,846 useful alert hours versus 38/4,846, exceeding the twofold cost cap.
 
 Across 177 hospitals in the charted eICU demo, the reference withheld 1,579/123,101 hours (1.28%). The 0.92% burden limit failed. Attributable flag coverage of simulated alert flips transferred within the pre-specified tolerance. This is label-free validation of workload and fault response.

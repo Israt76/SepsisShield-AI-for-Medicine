@@ -24,6 +24,30 @@ def interval(d):
     return f"{100*d[0]:+.2f} percentage points (95% CI {100*d[1]:+.2f} to {100*d[2]:+.2f})"
 
 
+def audit_section(a):
+    """Development-cohort audit of the frozen v1 detector (validation split, run before freeze-final)."""
+    kinds = ["temp_fahrenheit", "lab_unit_error", "sensor_artifact", "frozen_feed"]
+    reason = lambda r: sum(a["A1"][k]["by_first_reason"].get(r, 0) for k in kinds)
+    danger = sum(a["A1"][k]["danger_hours"] for k in kinds)
+    caught = sum(a["A1"][k]["caught"] for k in kinds)
+    rng, pers = reason("range"), reason("persistence_only")
+    ff = a["A1"]["frozen_feed"]
+    lab = a["A3"]["lab_unit_error"]
+    a2 = a["A2"]["clean_rate_identical_hours_ge"]
+    a4 = a["A4"]
+    return [
+        "## Development audit of the earlier benchmark",
+        "These analyses used validation patients only and ran before the final freeze. They re-examine the four accidental fault types behind the earlier 95.4% result with the frozen detector.",
+        f"The detector flagged {caught:,}/{danger:,} danger hours. For {rng:,} of them a range check fired at that hour. Another {pers:,} were flagged only because a warning from an earlier hour was still active. "
+        f"The earlier headline therefore rested mostly on range checks and the six-hour warning window. After lab unit errors, {lab['post_window_danger_silent']}/{lab['post_window_danger_hours_48h']} danger hours in the 48 hours after the fault window carried no warning. This agrees with the code-reading finding, made before any study data were processed, that motivated the provenance variants.",
+        f"The frozen-feed rule requires eight identical hours of heart rate, systolic pressure and respiratory rate. On unmodified validation records, three identical hours of all three occurred in {100*a2['3']:.4f}% of hours and four never occurred. The rule flagged {ff['caught']}/{ff['danger_hours']} frozen-feed danger hours. "
+        f"The earlier frozen-feed corruption also wrote values into {a['A1']['frozen_feed_fabricated_cells']:,} of {a['A1']['frozen_feed_modified_cells']:,} changed cells that had no recorded measurement. The new fault suite only alters recorded values. A shorter frozen-feed rule was not evaluated, because changing the detector after this audit would require a new frozen evaluation.",
+        f"The withholding blood-pressure rule (diastolic at or above systolic, or mean more than 5 mmHg above systolic) fired on {a4['inconsistent_hours']} of {a4['hours']:,} unmodified hours ({a4['dbp_ge_sbp']} and {a4['map_gt_sbp_plus5']} hours by component) and alone explained {100*a4['share_of_LOW_hours_due_to_inconsistency_only']:.1f}% of withheld hours. "
+        f"Mean pressure more than 5 mmHg below diastolic, which v1 treats only as a soft warning, appeared in {a4['map_lt_dbp_minus5']} hours. Such combinations are compatible with readings taken at different times or by different devices; the hourly data do not record the device. "
+        f"Integrity checks gave identical results for 200 validation patients processed jointly or one at a time, and hour indices were contiguous for all {a['A5']['patients']:,} patients.",
+    ]
+
+
 def main():
     b = read("final/benchmark.json")
     p = b["pooled"]
@@ -65,6 +89,7 @@ def main():
         "## Where the advantage ends",
         f"V1 left {n-h1['methods'][V1]['count']:,} danger hours without a new flag. Coverage depended on the fault. On wrong-patient errors, the personal temporal detector flagged more danger hours than v1. Stale feeds, gradual drift and stuck channels often passed silently. Unmodified records can already contain errors.",
         f"V1 flagged {100*b['per_kind']['none']['methods'][V1]['exposure']['flag_rate_all']:.2f}% of unchanged control windows versus {100*burden[V1]['flag_rate']:.2f}% of all unmodified hours. Neither the twofold control limit nor the rule against an inferior pooled comparison was triggered. Burden matching was approximate. The final provenance and timeout policies flagged {100*burden[V2A]['flag_rate']:.2f} and {100*burden['v1_timeout_matched']['flag_rate']:.2f} hours per 100.",
+        *audit_section(read("dev/audit.json")),
         "## External transfer",
         "The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals.",
     ]

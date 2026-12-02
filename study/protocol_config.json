@@ -1,0 +1,46 @@
+{
+ "version": "protocol-v1",
+ "freeze_tag": "freeze-final",
+ "reference_method": "SepsisShield v1 as shipped for AI4S (models/, src/integrity.py), unchanged",
+ "cohorts": {
+  "dev": {
+   "source": "validation patients of split_patients(seed=0)",
+   "n_nonseptic": 1250,
+   "sample_seed": 7
+  },
+  "final": {
+   "source": "test patients of split_patients(seed=0) (= results/test_patients.parquet)",
+   "n_nonseptic": 2500,
+   "sample_seed": 7
+  }
+ },
+ "fault_seed": 20261201,
+ "fault_kinds": [
+  "vital_decimal",
+  "lab_decimal",
+  "wrong_patient",
+  "gradual_drift",
+  "async_bp",
+  "stuck_channel",
+  "stale_feed",
+  "simultaneous"
+ ],
+ "negative_control": "none",
+ "baselines": [
+  "range_only",
+  "range_consistency",
+  "robust_z",
+  "isolation_forest",
+  "personal_temporal",
+  "ensemble_disagreement"
+ ],
+ "matching": "score baselines: withhold and 6h-sticky flag thresholds fitted on development (validation) clean hours to the reference's development clean withhold and flag rates",
+ "primary_endpoint": "attr_flag|danger: share of alert-changing (danger) EXPOSURE hours (first modified hour to last modified hour + 24 h) flagged (warn or withhold) attributably, pooled over the 8 blind fault kinds, final cohort",
+ "primary_comparator": "the baseline with the highest development-cohort value of the primary endpoint among matched-burden score baselines",
+ "bootstrap_B": 1000,
+ "bootstrap_seed": 20261204,
+ "alpha": 0.05,
+ "multiplicity": "Holm over sepsisshield_v1 vs each of the 6 baselines on the primary endpoint",
+ "predata_tag": "protocol-v1",
+ "tags": "protocol-v1: set before any PhysioNet or eICU data is processed by study/ (fault rules, endpoints, config, protocol). freeze-final: set after development work, before the final cohort and eICU are run; final runners refuse to run if study/src/models differ from it or if the protocol-v1 files changed."
+}

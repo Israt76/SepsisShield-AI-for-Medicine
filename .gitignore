@@ -1,0 +1,10 @@
+/data/
+*.parquet
+*.csv
+*.gz
+*.psv
+*.part
+*.zip
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,78 @@
+{
+  "protocol-v1": {
+    "private_commit": "f6411571f877d86a64a356e3846b37e1e8bb4b57",
+    "public_reconstruction": "a1ea6f3b3165b4a4c391db646ed91e098fc59d1a",
+    "git_blob_ids": {
+      "LICENSE": "56266971800f08e39ae899487fd2011e2309e316",
+      "PROTOCOL.md": "80fb512935c4314790bcf2a6342b161de0f072ed",
+      "study/endpoints.py": "dde076c891bf9e6dbfbfd4d658d377c9a39ad2d8",
+      "study/faults.py": "aa906161cee3c66d09ba21654ceb6c2510b4ab3a",
+      "study/protocol_config.json": "e94f423f9c4965dfe0d4f927a7aaf6b274440133"
+    }
+  },
+  "amendment-1": {
+    "private_commit": "e8dfd6eb6cb5bb7f5b598fc18ef1afd52db97c8c",
+    "public_reconstruction": "5fd3a24396a3b109af9db8e4815b070b30023440",
+    "git_blob_ids": {
+      "LICENSE": "56266971800f08e39ae899487fd2011e2309e316",
+      "PROTOCOL.md": "80fb512935c4314790bcf2a6342b161de0f072ed",
+      "PROTOCOL_AMENDMENTS.md": "a3fc96093d121554e43e4fe2ae5a7bb28284b136",
+      "study/endpoints.py": "dde076c891bf9e6dbfbfd4d658d377c9a39ad2d8",
+      "study/faults.py": "aa906161cee3c66d09ba21654ceb6c2510b4ab3a",
+      "study/protocol_config.json": "e94f423f9c4965dfe0d4f927a7aaf6b274440133",
+      "study/provenance.py": "e523e1d16490a4312d075179b0c864b944042a22"
+    }
+  },
+  "amendment-2": {
+    "private_commit": "55ecebeac785f810fbda1a4d91e517fd2c22223c",
+    "public_reconstruction": "0c9ed278129f5c3b15be7afb059018a555176dbd",
+    "git_blob_ids": {
+      "LICENSE": "56266971800f08e39ae899487fd2011e2309e316",
+      "PROTOCOL.md": "80fb512935c4314790bcf2a6342b161de0f072ed",
+      "PROTOCOL_AMENDMENTS.md": "a3fc96093d121554e43e4fe2ae5a7bb28284b136",
+      "TIMING_AMENDMENT.md": "8b6306ed6a77db59386add8de3ad1745f83efdf0",
+      "src/metrics.py": "5cf833882d6292418bb0cda705eb0a2d5956e5c0",
+      "study/endpoints.py": "0e65a4b9c2d8a9ea2ccec7ca3223b6a5a129c999",
+      "study/faults.py": "eac2c87d603a51772d1767d3ef5f906c5b04a964",
+      "study/protocol_config.json": "e94f423f9c4965dfe0d4f927a7aaf6b274440133",
+      "study/provenance.py": "e523e1d16490a4312d075179b0c864b944042a22"
+    }
+  },
+  "freeze-final": {
+    "private_commit": "c9f80b9a4cbdeb737e7f81cf8ec850abfb70a3d0",
+    "public_reconstruction": "1234d5a27885d2b8d3236d5add76394d1c6cec9f",
+    "git_blob_ids": {
+      "LICENSE": "56266971800f08e39ae899487fd2011e2309e316",
+      "PROTOCOL.md": "80fb512935c4314790bcf2a6342b161de0f072ed",
+      "PROTOCOL_AMENDMENTS.md": "a3fc96093d121554e43e4fe2ae5a7bb28284b136",
+      "TIMING_AMENDMENT.md": "8b6306ed6a77db59386add8de3ad1745f83efdf0",
+      "models/calibrator.pkl": "1a3e89d3ef10bcc4fa7753237a6c0357e2ccb07c",
+      "models/config.json": "b520bdb9cce258a60de63e90243240db38fc0a66",
+      "models/integrity.json": "6857abc8db395926b963c3a6de5c8fd19a9d4b2a",
+      "models/lgb_seed11.txt": "663a39c104a3099f2f7e06eb1e69960ebdd386a4",
+      "models/lgb_seed22.txt": "63c0b4a8f7fd50a5464ae6fea2b92bfb6e890b8f",
+      "models/lgb_seed33.txt": "043f08f638ad5da25ff4997198b4c818af529d94",
+      "models/lgb_seed44.txt": "d4261a5cb92ffa548a42f4251f6c4022960cc036",
+      "models/lgb_seed55.txt": "dda9d29aa6b77b81c772314794d3b511cd73d953",
+      "requirements.txt": "38a1dad7c34572b5f79498cef6b20f050a426e2b",
+      "src/benchmark_integrity.py": "0e7df0218b50e8662d4eb5b0a8448d1199aa573b",
+      "src/data.py": "b2f83b4b784c0ed090094e20d02bdff294dcb5ed",
+      "src/features.py": "0c0d4e1270d1fa6db02e7d05c4d0f75cadf3602f",
+      "src/integrity.py": "beb400eef6df24abdb31388a9a96592aedf3ae14",
+      "src/metrics.py": "5cf833882d6292418bb0cda705eb0a2d5956e5c0",
+      "src/pipeline.py": "d8bd1aac3a97f87bc421c2e54c78ca3202f860fb",
+      "src/train.py": "6626e4886bfd986e913c5d39a55a326b417070f9",
+      "study/detectors.py": "4ed464877c89cd5ad59f78e6ac5c21b2b08aaec2",
+      "study/dev_audit.py": "0b5856c4a1c2b6e9ff9dbb48df22c394c4a80ada",
+      "study/eicu.py": "44a3afbe45f4cae0ce7e9a8a97f33de26aa64afa",
+      "study/endpoints.py": "0e65a4b9c2d8a9ea2ccec7ca3223b6a5a129c999",
+      "study/faults.py": "eac2c87d603a51772d1767d3ef5f906c5b04a964",
+      "study/make_report.py": "79e0933517b219179f0ef973db70ceaf54638467",
+      "study/protocol_config.json": "e94f423f9c4965dfe0d4f927a7aaf6b274440133",
+      "study/provenance.py": "e523e1d16490a4312d075179b0c864b944042a22",
+      "study/run_benchmark.py": "c72b771a796136ca01d808f57dab196e591c57be",
+      "study/run_eicu.py": "240a27a674add7a724a5cc3b0ec0bab7aff35145",
+      "tools/fetch_data.py": "54c11f69f74a73c5457262cc9e5c780a394d7f83"
+    }
+  }
+}

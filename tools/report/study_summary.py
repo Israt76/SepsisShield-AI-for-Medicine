@@ -62,6 +62,9 @@ def main():
         "Four score baselines matched the reference warning and withholding burdens on development data. Two rule baselines retained their natural burden. The fixed timeout matched the provenance variant's development warning burden. Paired intervals use 1,000 patient resamples. H1 uses Holm adjustment across six comparisons. H5–H7 are pre-specified amendment analyses without multiplicity adjustment. A bootstrap p printed as zero means no resample in the opposite tail.",
         "## Pre-specified decisions",
         "| Hypothesis | Decision | Measurement |\n|---|---|---|\n" + "\n".join(f"| {k} | {'Supported' if ok else 'Criterion missed'} | {value} |" for k,ok,value in hypotheses),
+        "## Where the advantage ends",
+        f"V1 left {n-h1['methods'][V1]['count']:,} danger hours without a new flag. Coverage depended on the fault. On wrong-patient errors, the personal temporal detector flagged more danger hours than v1. Stale feeds, gradual drift and stuck channels often passed silently. Unmodified records can already contain errors.",
+        f"V1 flagged {100*b['per_kind']['none']['methods'][V1]['exposure']['flag_rate_all']:.2f}% of unchanged control windows versus {100*burden[V1]['flag_rate']:.2f}% of all unmodified hours. Neither the twofold control limit nor the rule against an inferior pooled comparison was triggered. Burden matching was approximate. The final provenance and timeout policies flagged {100*burden[V2A]['flag_rate']:.2f} and {100*burden['v1_timeout_matched']['flag_rate']:.2f} hours per 100.",
         "## External transfer",
         "The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals.",
     ]
@@ -71,7 +74,11 @@ def main():
         c, rates = ext["cohort"], ext["E1_clean_burden"][V1]
         w, f = rates["withhold"], ext["E2_pooled_attr_flag_given_flip"]
         table.append(f"| {variant.replace('_',' ')} | {c['stays']} | {c['hospitals']} | {c['hours']:,} | {100*rates['flag']['rate']:.2f} | {100*w['rate']:.2f} ({100*w['ci'][0]:.2f}–{100*w['ci'][1]:.2f}) | {f['methods'][V1]['count']:,}/{f['denominator_hours']:,} | {ext['E3_descriptive']['alert_hours_per_100']:.2f} |")
-    rows += ["\n".join(table), "## Interpretation and limits",
+    ecost = external["E1_clean_burden"]
+    ext_effect = contrast(external["E2_pooled_flag_given_contamination"], V2A, "v1_timeout_matched")
+    rows += ["\n".join(table),
+             f"On charted medians the provenance contrast was {interval(ext_effect)}. Flag burdens diverged to {100*ecost[V2A]['flag']['rate']:.2f} versus {100*ecost['v1_timeout_matched']['flag']['rate']:.2f} per 100 h, which limits interpretation as a comparison at equal workload.",
+             "## Interpretation and limits",
              "The PhysioNet test cohort informed earlier detector design. Fifty-two demo patients also informed the exposure definition. The independent database tests transfer of workload and synthetic-fault response. The natural frequency of these faults, review time, adverse events, and effects on clinicians or patients remain unknown. Withholding a useful warning can delay review. A normal-looking chart can still contain a plausible wrong value.",
              "The endpoint uses the Challenge label convention. For patients already positive at the first observation, actual clinical onset is left-censored. The original timing error and its correction were documented before the full development and final evaluations.",
              "[Complete internal counts, burdens, contrasts and fault breakdown](../results/study/final/REPORT.md) · [External aggregate outputs](../results/study/eicu) · [Protocol](../PROTOCOL.md) · [Timing amendment](../TIMING_AMENDMENT.md) · [Run log](../results/study/RUNLOG.md)",

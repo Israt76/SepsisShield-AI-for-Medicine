@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SepsisShield · Warning replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#122e3b;font:17px/1.5 Inter,"Segoe UI",sans-serif}
+main{max-width:1140px;margin:auto;padding:22px 5vw 60px}header,.bar,.controls{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #aec3c8;padding-bottom:15px}header strong{font-size:24px;letter-spacing:-1px}a{color:#00676c;font-weight:650}
+h1{font-size:clamp(29px,3.5vw,49px);letter-spacing:-.045em;line-height:1.12;margin:27px 0 9px}p{margin:8px 0 17px}
+.card{border:1px solid #c5d6da;border-radius:16px;background:white;padding:24px;margin:20px 0}.panel{display:grid;grid-template-columns:1fr 1.55fr;gap:30px}
+button{font:inherit;padding:7px 13px;border:1px solid #9eb6bc;border-radius:8px;background:white;color:#193a46;cursor:pointer}
+button[aria-pressed=true]{background:#123944;color:white;border-color:#123944}button:focus-visible,input:focus-visible{outline:3px solid #ce7300}
+label,.kicker{font-size:14px;color:#47616b;font-weight:650}.value{font-size:29px;font-weight:650;margin-bottom:12px}
+.policy{padding:9px 0;border-bottom:1px solid #dce5e6;display:flex;justify-content:space-between;align-items:center}
+.state{font-weight:700;border-radius:6px;padding:3px 11px}.Show{background:#dcf4eb;color:#085943}.Warn{background:#fff0c1;color:#744400}.Withhold{background:#ffdfdf;color:#892527}
+input{width:100%;accent-color:#00797a;cursor:pointer}.controls{justify-content:flex-start;gap:8px;margin:8px 0 20px}
+#explain{background:#eaf2f3;border-left:4px solid #137578;padding:10px 14px;margin:16px 0 0}
+small,footer{color:#47616b}h2{font-size:27px;margin:8px 0}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.numbers strong{display:block;font-size:27px;color:#00676c}footer{font-size:14px}
+@media(max-width:680px){.panel,.numbers{grid-template-columns:1fr;gap:12px}.card{padding:16px}.value{font-size:23px}body{font-size:16px}}
+</style>
+<main>
+<header><strong>SepsisShield</strong><nav><a href="validation_study.pdf">Study report</a> &nbsp; <a href="https://github.com/Israt76/SepsisShield-AI-for-Medicine-2026">Reproduce</a> &nbsp; <a href="demo.mp4">Video</a></nav></header>
+<h1>How long should a warning last?</h1>
+<p>Replay a synthetic ICU chart. At hour 12, substitute a Fahrenheit reading in a Celsius field, then follow its effect after the six-hour warning expires.</p>
+<section class="card">
+<div class="bar"><div><button id="original">Original input</button> <button id="fault">Inject unit error</button></div>
+<label for="hour">ICU hour <output id="time">12</output> / 47</label></div>
+<input type="range" min="0" max="47" id="hour" value="12">
+<div class="controls"><button data-h="12">12 · Measurement</button><button data-h="20">20 · No new reading</button><button data-h="23">23 · Remeasured</button><button data-h="36">36 · Later</button></div>
+<div class="panel" aria-live="polite">
+<div><div class="kicker">Recorded temperature</div><div class="value" id="temp"></div><div class="kicker">Reference model estimate</div><div class="value" id="risk"></div></div>
+<div><div class="policy">Reference · six-hour warning <span id="s0"></span></div>
+<div class="policy">v2a · feature history <span id="s1"></span></div>
+<div class="policy">v2b · stricter withholding <span id="s2"></span></div></div></div>
+<p id="explain"></p></section>
+<small>Precomputed with the frozen five-model pipeline on invented inputs. The variants change the display decision only. Research use only.</small>
+<section class="card" id="evidence"><h2>What happened across eight simulated faults?</h2>
+<div class="numbers"><div><strong>18.4% vs 12.3%</strong>Danger hours newly flagged by the reference and the validation-selected temporal baseline.</div>
+<div><strong>+0.89 points</strong>Extra feature-contaminated hours flagged by v2a versus a matched 13-hour timeout.</div>
+<div><strong>1.28% withheld</strong>Charted eICU hours withheld by the reference. The transfer limit was 0.92%.</div></div>
+<p>The stricter variant withheld 88 useful alert hours versus 38 for the reference, exceeding the twofold cost limit.</p></section>
+<footer>Israt Jahan Aunika · AI for Medicine 2026 · External results use the <a href="https://physionet.org/content/eicu-crd-demo/2.0.1/">eICU demo</a> under <a href="https://physionet.org/files/eicu-crd-demo/2.0.1/LICENSE.txt">ODbL</a>.</footer>
+</main>
+<script src="trace.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+let mode = "original";
+function update() {
+  const h = Number(byId("hour").value);
+  const row = replay[mode][h];
+  byId("time").value = h;
+  byId("temp").textContent = row.temperature === null ? "No reading" : row.temperature.toFixed(1) + " °C";
+  byId("risk").textContent = row.risk === null ? "Withheld" : row.risk.toFixed(2) + "%";
+  row.states.forEach((state,i) => {
+    byId("s"+i).className = "state "+state;
+    byId("s"+i).textContent = state;
+  });
+  for (const id of ["fault","original"]) byId(id).setAttribute("aria-pressed",mode===id);
+  let message = "All three policies score the same chart. Compare the inputs at hour 12.";
+  if (mode==="fault" && h>=12) {
+    if (h===12) message = "98.6 °F corresponds to 37.0 °C. The chart says 98.6 °C, so all three policies withhold.";
+    else if (h<=22) message = "The last observed temperature is still 98.6 °C. v2a warns while it influences features. v2b withholds while it remains the current value.";
+    else if (h<34) message = "A new reading replaces the current value. Rolling features can still carry the earlier error.";
+    else message = "The erroneous temperature has aged out of the rolling history. Other integrity checks still apply.";
+  }
+  byId("explain").textContent = message;
+}
+for (const id of ["original","fault"]) byId(id).onclick = () => {mode=id; update()};
+for (const b of document.querySelectorAll("[data-h]")) b.onclick = () => {byId("hour").value=b.dataset.h; update()};
+byId("hour").oninput = update;
+update();
+</script>
+</html>

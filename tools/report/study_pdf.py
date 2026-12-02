@@ -45,7 +45,7 @@ def main():
                 story.append(PageBreak())
             story.append(paragraph(block[3:],15,True))
         elif block.startswith("|"):
-            widths = [47,90,359] if "Hypothesis" in block.splitlines()[0] else [71,39,40,49,69,93,75,60]
+            widths = [68,90,338] if "Hypothesis" in block.splitlines()[0] else [72,36,53,48,61,88,78,60]
             story += [table(block.splitlines(), widths),Spacer(1,11)]
         else:
             story.append(paragraph(block))

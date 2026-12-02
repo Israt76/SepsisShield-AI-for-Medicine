@@ -15,6 +15,7 @@ Design rules (see PROTOCOL.md §5):
 from __future__ import annotations
 import numpy as np
 import pandas as pd
+from metrics import onset_hour
 
 VITALS7 = ["HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp"]
 DECIMAL_VITALS = ["HR", "Resp", "SBP", "MAP", "Temp"]
@@ -32,8 +33,7 @@ KINDS = ["vital_decimal", "lab_decimal", "wrong_patient", "gradual_drift", "asyn
 def _onsets(raw: pd.DataFrame) -> dict:
     if "SepsisLabel" not in raw:
         return {}
-    first = raw.loc[raw["SepsisLabel"] == 1].groupby("patient_id")["hour"].min()
-    return (first - 6).to_dict()          # challenge convention: labels start 6 h before t_sepsis
+    return onset_hour(raw).dropna().to_dict()
 
 
 def windows(raw: pd.DataFrame, w: int, rng: np.random.Generator) -> pd.DataFrame:
@@ -46,10 +46,11 @@ def windows(raw: pd.DataFrame, w: int, rng: np.random.Generator) -> pd.DataFrame
             continue
         t_s = ts.get(pid, np.nan)
         if not np.isnan(t_s):
-            lo, hi = max(0, int(t_s) - 12), max(1, min(n - 1, int(t_s) + 3) - w + 1)
-            start = int(rng.integers(lo, max(lo + 1, hi)))
+            lo = max(0, int(t_s) - 12)
+            hi = min(n - 1, int(t_s) + 3) - w + 1
+            start = int(rng.integers(lo, max(lo, hi) + 1))
         else:
-            start = int(rng.integers(0, max(1, n - w)))
+            start = int(rng.integers(0, max(0, n - w) + 1))
         start = min(start, n - 1)
         end = min(start + w, n) - 1
         rows.append((pid, idx[start], idx[end], start, end))
@@ -80,6 +81,12 @@ def inject(raw: pd.DataFrame, kind: str, rng: np.random.Generator, donors: pd.Da
     win["injected"] = 0
     win["detail"] = ""
     ff_cache = {}
+    lagged = {}
+    if kind in ("async_bp", "stale_feed"):
+        lag = 3 if kind == "async_bp" else 6
+        for c in (["SBP"] if kind == "async_bp" else VITALS7):
+            carried = raw.groupby("patient_id", sort=False)[c].ffill()
+            lagged[c] = carried.groupby(raw["patient_id"], sort=False).shift(lag)
 
     def ff(col):
         if col not in ff_cache:
@@ -140,10 +147,7 @@ def inject(raw: pd.DataFrame, kind: str, rng: np.random.Generator, donors: pd.Da
                     k += _set(raw, mod, first, c3, raw.loc[first, c3].to_numpy() * f)
                 det += f" + stuck {c2} + lab"
         elif kind == "async_bp":
-            lag = 3
-            src = ff("SBP").shift(lag)
-            same = raw["patient_id"].shift(lag) == raw["patient_id"]
-            v = np.where(same.loc[rows], src.loc[rows], np.nan)
+            v = lagged["SBP"].loc[rows].to_numpy()
             v = np.where(np.isnan(v), raw.loc[rows, "SBP"].to_numpy(), v)
             k = _set(raw, mod, rows, "SBP", v)
             det = "SBP lagged 3h"
@@ -154,11 +158,9 @@ def inject(raw: pd.DataFrame, kind: str, rng: np.random.Generator, donors: pd.Da
                 k = _set(raw, mod, rows, c, np.full(len(rows), v0))
             det = f"stuck {c}"
         elif kind == "stale_feed":
-            lag = 6
-            same = (raw["patient_id"].shift(lag) == raw["patient_id"]).loc[rows].to_numpy()
             for c in VITALS7:
-                src = ff(c).shift(lag).loc[rows].to_numpy()
-                v = np.where(same & ~np.isnan(src), src, raw.loc[rows, c].to_numpy())
+                src = lagged[c].loc[rows].to_numpy()
+                v = np.where(~np.isnan(src), src, raw.loc[rows, c].to_numpy())
                 k += _set(raw, mod, rows, c, v)
             det = "vitals 6h stale"
         else:

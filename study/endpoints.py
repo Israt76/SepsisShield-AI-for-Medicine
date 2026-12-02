@@ -5,7 +5,7 @@ Unit of analysis for coverage endpoints: the patient-hour; uncertainty: patient-
 used for every method). Multiplicity: Holm correction across the pre-specified baseline comparisons.
 
 Definitions (identical to AI4S `exp_robustness.accidental_benchmark` for "danger"):
-  useful window      septic patient, onset-12 <= hour <= onset+3   (onset = first label hour - 6)
+  useful window      septic patient, onset-12 <= hour <= onset+3   (onset = first label hour + 6)
   danger hour        modified hour where the fault flipped the alert decision AND the new decision is
                      wrong: suppressed an alert inside the useful window, or created an alert outside it
   flip hour          modified hour where the alert decision flipped (label-free; used on eICU)
@@ -16,6 +16,7 @@ Definitions (identical to AI4S `exp_robustness.accidental_benchmark` for "danger
 from __future__ import annotations
 import numpy as np
 import pandas as pd
+from metrics import onset_hour
 
 B_DEFAULT = 1000
 
@@ -23,7 +24,7 @@ B_DEFAULT = 1000
 def useful_window(df: pd.DataFrame) -> np.ndarray:
     if "SepsisLabel" not in df:
         return np.zeros(len(df), bool)
-    first = df.loc[df["SepsisLabel"] == 1].groupby("patient_id")["hour"].min() - 6
+    first = onset_hour(df)
     t_s = df["patient_id"].map(first).to_numpy(float)
     h = df["hour"].to_numpy()
     return ~np.isnan(t_s) & (h >= t_s - 12) & (h <= t_s + 3)
@@ -151,9 +152,10 @@ def latency(win: pd.DataFrame, det_fault: dict, mask: np.ndarray, hour: np.ndarr
         if len(mod) == 0:
             continue
         first = mod[0]
-        stop = min(r.row1 + 24, len(hour) - 1)
+        stop = min(first + 24, len(hour) - 1)
         span = np.arange(first, stop + 1)
-        span = span[hour[span] >= hour[first]]
+        # On the contiguous hourly grid a stay boundary resets the hour counter.
+        span = span[hour[span] == hour[first] + span - first]
         hit = span[det_fault["flag"][span]]
         out.append(hour[hit[0]] - hour[first] if len(hit) else np.nan)
     a = np.asarray(out, float)

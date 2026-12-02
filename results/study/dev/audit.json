@@ -1,0 +1,119 @@
+{
+ "A5": {
+  "patients": 40336,
+  "hour_equals_row_order": true,
+  "iculos_minus_hour_constant_within_patient": 1.0,
+  "patients_iculos_start_gt_1": 8793,
+  "boundary_identical": true
+ },
+ "A4": {
+  "hours": 156913,
+  "inconsistent_hours": 118,
+  "inconsistent_rate_when_all3_recorded": 0.0010574286703536303,
+  "dbp_ge_sbp": 17,
+  "map_gt_sbp_plus5": 105,
+  "map_lt_dbp_minus5": 332,
+  "by_hospital": {
+   "A": 0.0009000112501406268,
+   "B": 0.0005980705723275347
+  },
+  "share_of_LOW_hours_due_to_inconsistency_only": 0.1196808510638298
+ },
+ "A2": {
+  "clean_rate_identical_hours_ge": {
+   "2": 0.0007392631585655745,
+   "3": 1.2745916526992664e-05,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.0
+  },
+  "clean_hours_flatline_flag": 0,
+  "clean_rate_HR_identical_ge4h": 0.016289281321496627,
+  "clean_rate_O2Sat_identical_ge4h": 0.08734139300121724,
+  "clean_rate_Resp_identical_ge4h": 0.027148802202494375,
+  "clean_rate_SBP_identical_ge4h": 5.098366610797066e-05
+ },
+ "A1": {
+  "temp_fahrenheit": {
+   "danger_hours": 2173,
+   "caught": 2165,
+   "by_first_reason": {
+    "persistence_only": 1339,
+    "range": 814,
+    "missed": 8,
+    "other_checks": 8,
+    "consistency": 3,
+    "disagreement_only": 1
+   }
+  },
+  "lab_unit_error": {
+   "danger_hours": 359,
+   "caught": 343,
+   "by_first_reason": {
+    "persistence_only": 230,
+    "range": 111,
+    "missed": 16,
+    "other_checks": 2
+   }
+  },
+  "sensor_artifact": {
+   "danger_hours": 629,
+   "caught": 629,
+   "by_first_reason": {
+    "range": 326,
+    "consistency": 134,
+    "other_checks": 109,
+    "persistence_only": 60
+   }
+  },
+  "frozen_feed_fabricated_cells": 19946,
+  "frozen_feed_modified_cells": 86468,
+  "frozen_feed": {
+   "danger_hours": 209,
+   "caught": 94,
+   "by_first_reason": {
+    "missed": 115,
+    "other_checks": 90,
+    "consistency": 2,
+    "disagreement_only": 1,
+    "range": 1
+   }
+  },
+  "masking_attack": {
+   "danger_hours": 419,
+   "caught": 200,
+   "by_first_reason": {
+    "missed": 219,
+    "persistence_only": 151,
+    "range": 26,
+    "other_checks": 21,
+    "consistency": 1,
+    "disagreement_only": 1
+   }
+  }
+ },
+ "A3": {
+  "temp_fahrenheit": {
+   "post_window_danger_hours_48h": 591,
+   "post_window_danger_silent": 70
+  },
+  "lab_unit_error": {
+   "post_window_danger_hours_48h": 268,
+   "post_window_danger_silent": 147
+  },
+  "sensor_artifact": {
+   "post_window_danger_hours_48h": 120,
+   "post_window_danger_silent": 4
+  },
+  "frozen_feed": {
+   "post_window_danger_hours_48h": 108,
+   "post_window_danger_silent": 19
+  },
+  "masking_attack": {
+   "post_window_danger_hours_48h": 138,
+   "post_window_danger_silent": 111
+  }
+ }
+}

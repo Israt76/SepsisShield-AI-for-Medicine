@@ -1,0 +1,149 @@
+{
+ "source": "monitor",
+ "aggregation": "median",
+ "stays_in_demo": 2520,
+ "unique_patients_in_demo": 1841,
+ "hospitals_in_demo": 186,
+ "exclusions": {
+  "excluded_age_lt18_or_missing": 8,
+  "excluded_stay_lt_8h": 256
+ },
+ "lab_units_seen": {
+  "AST (SGOT)": {
+   "Units/L": 5308
+  },
+  "BUN": {
+   "mg/dL": 14011
+  },
+  "Base Excess": {
+   "mEq/L": 3166
+  },
+  "FiO2": {
+   "%": 3305
+  },
+  "HCO3": {
+   "mmol/L": 3750
+  },
+  "Hct": {
+   "%": 13519
+  },
+  "Hgb": {
+   "g/dL": 13861
+  },
+  "O2 Sat (%)": {
+   "%": 3230
+  },
+  "PTT": {
+   "sec": 2484
+  },
+  "WBC x 1000": {
+   "K/mcL": 12186
+  },
+  "alkaline phos.": {
+   "Units/L": 5225
+  },
+  "calcium": {
+   "mg/dL": 13591
+  },
+  "chloride": {
+   "mmol/L": 14102
+  },
+  "creatinine": {
+   "mg/dL": 14069
+  },
+  "direct bilirubin": {
+   "mg/dL": 706
+  },
+  "fibrinogen": {
+   "mg/dL": 260
+  },
+  "glucose": {
+   "mg/dL": 14423
+  },
+  "lactate": {
+   "mmol/L": 1956
+  },
+  "magnesium": {
+   "mg/dL": 6912
+  },
+  "pH": {
+   "": 3775
+  },
+  "paCO2": {
+   "mm Hg": 3777
+  },
+  "phosphate": {
+   "mg/dL": 4086
+  },
+  "platelets x 1000": {
+   "K/mcL": 12249
+  },
+  "potassium": {
+   "mmol/L": 15738
+  },
+  "total bilirubin": {
+   "mg/dL": 5194
+  },
+  "troponin - I": {
+   "ng/mL": 2450
+  }
+ },
+ "lab_values_dropped_unit_unknown": 0,
+ "excluded_no_hr": 63,
+ "eligible_stays": 2176,
+ "eligible_unique_patients": 1698,
+ "eligible_hospitals": 185,
+ "patient_hours": 134301,
+ "coverage_hours_observed": {
+  "HR": 0.9680493816129441,
+  "O2Sat": 0.8899784811728878,
+  "Temp": 0.07024519549370443,
+  "SBP": 0.8690329930529185,
+  "MAP": 0.8703881579437234,
+  "DBP": 0.869040439013857,
+  "Resp": 0.8389438649004848,
+  "EtCO2": 0.03836903671603339,
+  "BaseExcess": 0.01553227451768788,
+  "HCO3": 0.01857767254152985,
+  "FiO2": 0.017438440517941044,
+  "pH": 0.0185404427368374,
+  "PaCO2": 0.01854788869777589,
+  "SaO2": 0.015777991228658014,
+  "AST": 0.017200169767909397,
+  "BUN": 0.05083357532706383,
+  "Alkalinephos": 0.01675341211160006,
+  "Calcium": 0.04950819428001281,
+  "Chloride": 0.05118353549117281,
+  "Creatinine": 0.05098249454583361,
+  "Bilirubin_direct": 0.0020848690627768966,
+  "Glucose": 0.052166402335053354,
+  "Lactate": 0.008644760649585631,
+  "Magnesium": 0.028495692511597084,
+  "Phosphate": 0.017014020744447175,
+  "Potassium": 0.05839867164056858,
+  "Bilirubin_total": 0.016641722697522728,
+  "TroponinI": 0.00804163781356803,
+  "Hct": 0.047795623264160356,
+  "Hgb": 0.04926992352998116,
+  "PTT": 0.009411694626249991,
+  "WBC": 0.04233028793530949,
+  "Fibrinogen": 0.0013104891251740493,
+  "Platelets": 0.04230050409155554
+ },
+ "bp_source_hours": {
+  "noninvasive": 98400,
+  "invasive": 18312,
+  "": 17589
+ },
+ "unit_types": {
+  "Med-Surg ICU": 1622,
+  "MICU": 126,
+  "Cardiac ICU": 124,
+  "CCU-CTICU": 79,
+  "SICU": 70,
+  "Neuro ICU": 60,
+  "CSICU": 48,
+  "CTICU": 47
+ },
+ "variables_never_observed": []
+}

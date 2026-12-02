@@ -1,0 +1,14 @@
+{
+ "dataset": "PhysioNet/CinC Challenge 2019 v1.0.0 (CC BY 4.0)",
+ "records": 40336,
+ "setA": 20336,
+ "setB": 20000,
+ "aggregate_sha256": "9c69e46e3f30da4161d27c6952d15bba64b0b4cdcc4873b1017e48d55bade9b3",
+ "official_entries_verified": [
+  "LICENSE.txt",
+  "utility_nonsepsis_diagram.svg",
+  "utility_sepsis_diagram.svg"
+ ],
+ "official_entries_not_available_locally": [],
+ "limitation": "official SHA256SUMS.txt does not list individual .psv records; per-record hashes below are our own, for byte-identity comparison only"
+}

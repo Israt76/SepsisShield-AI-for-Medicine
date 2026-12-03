@@ -40,9 +40,9 @@ The withholding blood-pressure rule (diastolic at or above systolic, or mean mor
 
 ## External transfer
 
-The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals.
+The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals. Hospital ID counts are distinct recorded identifiers, not verified physical sites. The official [demo description](https://physionet.org/content/eicu-crd-demo/2.0.1/) specifies 20 source hospitals; the discrepancy is unresolved.
 
-| Source and aggregation | Stays | Hospitals | Hours | v1 flags /100 h | v1 withheld /100 h (95% CI) | Attributable flags / flips | Alert hours /100 h |
+| Source and aggregation | Stays | Hospital IDs | Hours | v1 flags /100 h | v1 withheld /100 h (95% CI) | Attributable flags / flips | Alert hours /100 h |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | charted median | 2010 | 177 | 123,101 | 12.24 | 1.28 (0.90–1.75) | 959/5,251 | 38.71 |
 | monitor median | 2176 | 185 | 134,301 | 11.67 | 1.64 (1.26–2.09) | 920/4,611 | 40.65 |

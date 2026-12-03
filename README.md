@@ -10,7 +10,7 @@ One erroneous temperature can disappear from the chart while still affecting a r
 
 On eight simulated faults, the reference newly flagged **816/4,435 danger hours** versus **546/4,435** for the development-selected temporal baseline. The paired difference was **+6.09 percentage points** (95% CI +3.82 to +8.27). Most danger hours received no new flag.
 
-Provenance added **0.89 points** of coverage of contaminated feature hours over a development-matched 13-hour timeout. The stricter policy withheld **88 vs 38** useful alert hours. On external charted eICU data the reference withheld **1.28%** of hours, exceeding the **0.92%** limit. The external study measured workload and simulated-fault response without sepsis labels.
+Provenance added **0.89 points** of coverage of contaminated feature hours over a development-matched 13-hour timeout. The stricter policy withheld **88 vs 38** useful alert hours. On external charted eICU data the reference withheld **1.28%** of hours, exceeding the **0.92%** limit. The external study measured workload and simulated-fault response without sepsis labels. The 2,010 eligible charted stays have 177 distinct recorded hospital IDs; the official demo description specifies 20 source hospitals. The discrepancy is unresolved, so the ID count is not a verified count of physical hospitals.
 
 The PhysioNet test cohort informed earlier detector research. The prior 95.4% coverage result used a different fault suite, denominator and attribution rule. The [report](docs/validation_study.md) records all seven decisions. The [run log](results/study/RUNLOG.md) includes the timing correction and repeats.
 

@@ -91,9 +91,9 @@ def main():
         f"V1 flagged {100*b['per_kind']['none']['methods'][V1]['exposure']['flag_rate_all']:.2f}% of unchanged control windows versus {100*burden[V1]['flag_rate']:.2f}% of all unmodified hours. Neither the twofold control limit nor the rule against an inferior pooled comparison was triggered. Burden matching was approximate. The final provenance and timeout policies flagged {100*burden[V2A]['flag_rate']:.2f} and {100*burden['v1_timeout_matched']['flag_rate']:.2f} hours per 100.",
         *audit_section(read("dev/audit.json")),
         "## External transfer",
-        "The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals.",
+        "The eICU demo has no sepsis endpoint in this study. The table measures warning workload and responses to injected errors. Alert frequency is descriptive. Repeated ICU stays are clustered by patient for intervals. Hospital ID counts are distinct recorded identifiers, not verified physical sites. The official [demo description](https://physionet.org/content/eicu-crd-demo/2.0.1/) specifies 20 source hospitals; the discrepancy is unresolved.",
     ]
-    table = ["| Source and aggregation | Stays | Hospitals | Hours | v1 flags /100 h | v1 withheld /100 h (95% CI) | Attributable flags / flips | Alert hours /100 h |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    table = ["| Source and aggregation | Stays | Hospital IDs | Hours | v1 flags /100 h | v1 withheld /100 h (95% CI) | Attributable flags / flips | Alert hours /100 h |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for variant in ("charted_median", "monitor_median", "charted_last"):
         ext = read(f"eicu/external_{variant}.json")
         c, rates = ext["cohort"], ext["E1_clean_burden"][V1]

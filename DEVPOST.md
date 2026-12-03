@@ -18,7 +18,7 @@ A development audit, on validation patients and before the final freeze, re-exam
 
 Provenance warnings covered 77,182/320,387 feature-contaminated hours versus 74,336 for the matched 13-hour timeout. The difference was +0.89 points (95% CI +0.64 to +1.16). On unmodified records they flagged 7.16 and 7.23 hours per 100. The stricter policy withheld 88/4,846 useful alert hours versus 38/4,846, exceeding the twofold cost cap.
 
-Across 177 hospitals in the charted eICU demo, the reference withheld 1,579/123,101 hours (1.28%). The 0.92% burden limit failed. Attributable flag coverage of simulated alert flips transferred within the pre-specified tolerance. This is label-free validation of workload and fault response.
+In 2,010 eligible charted eICU demo stays, the reference withheld 1,579/123,101 hours (1.28%). The 0.92% burden limit failed. Attributable flag coverage of simulated alert flips transferred within the pre-specified tolerance. This is label-free validation of workload and fault response. The processed cohort contains 177 distinct hospital IDs, but the official demo description specifies 20 source hospitals; the identifier count is not a verified physical-site count.
 
 ## Who benefits, and who could be harmed
 

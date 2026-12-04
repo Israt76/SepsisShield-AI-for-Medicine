@@ -1,6 +1,6 @@
 # SepsisShield · How long should an ICU data warning last?
 
-[Interactive synthetic replay](https://israt76.github.io/SepsisShield-AI-for-Medicine-2026/) · [79-second demonstration](https://israt76.github.io/SepsisShield-AI-for-Medicine-2026/demo.mp4) · [Technical report](docs/validation_study.pdf) · [Full results](results/study/final/REPORT.md)
+[Interactive synthetic replay](https://israt76.github.io/SepsisShield-AI-for-Medicine/) · [Demo video](https://youtu.be/iJJhN7SZPEk) · [Full technical report](docs/SepsisShield_technical_report.pdf) · [Study summary](docs/validation_study.pdf) · [Full results](results/study/final/REPORT.md)
 
 One erroneous temperature can disappear from the chart while still affecting a risk estimate through last-observed values and rolling features. The replay compares a six-hour warning, a warning tied to feature history, and stricter withholding. Both sequences are invented and precomputed by the frozen five-model LightGBM pipeline. This is a retrospective research prototype.
 
@@ -19,8 +19,8 @@ The PhysioNet test cohort informed earlier detector research. The prior 95.4% co
 Use Python 3.11 and Git. Clone the full history including tags.
 
 ```sh
-git clone https://github.com/Israt76/SepsisShield-AI-for-Medicine-2026.git
-cd SepsisShield-AI-for-Medicine-2026
+git clone https://github.com/Israt76/SepsisShield-AI-for-Medicine.git
+cd SepsisShield-AI-for-Medicine
 python -m venv .venv
 # Activate .venv with your platform's normal command.
 python -m pip install -r requirements.txt
@@ -31,6 +31,10 @@ python -m http.server 8000 --directory docs
 ```
 
 Open http://localhost:8000. Select **Inject unit error**, then **20 · No new reading**. The three decisions diverge. Switch back to **Original input** to compare the estimate at the same hour. The public tests use synthetic sequences. The private legacy dashboard suite relies on real examples and is preserved separately.
+
+## Run it live (seconds, no data download)
+
+`python live_demo.py` builds the invented ICU chart in memory, scores it with the five frozen models and the frozen integrity layer, applies the provenance variants, and prints the decisions shown in the web replay (hour 20: 1.27% with the unit error, 0.17% without). `python -m pytest -q tests` and `python check_release.py` run the test suite and the release checks.
 
 ## Reproduce from official inputs
 

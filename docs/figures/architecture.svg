@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4f6a73"/></marker>
+  </defs>
+  <rect width="1400" height="560" fill="#ffffff"/>
+  <!-- input -->
+  <rect x="20" y="210" width="200" height="140" rx="14" fill="#eef4f2" stroke="#9fb7b3" stroke-width="2"/>
+  <text x="120" y="250" text-anchor="middle" font-size="22" font-weight="700" fill="#113341">Hourly ICU record</text>
+  <text x="120" y="282" text-anchor="middle" font-size="17" fill="#33525c">8 vital signs</text>
+  <text x="120" y="306" text-anchor="middle" font-size="17" fill="#33525c">26 laboratory values</text>
+  <text x="120" y="330" text-anchor="middle" font-size="17" fill="#33525c">demographics, ICU time</text>
+  <!-- risk model -->
+  <rect x="290" y="60" width="300" height="170" rx="14" fill="#e6f3f1" stroke="#1aa59a" stroke-width="2"/>
+  <text x="440" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#0b6f73">1 · Risk model (frozen)</text>
+  <text x="440" y="134" text-anchor="middle" font-size="17" fill="#33525c">causal features: last values, 6/12 h</text>
+  <text x="440" y="158" text-anchor="middle" font-size="17" fill="#33525c">rolling statistics, lab deltas, maxima</text>
+  <text x="440" y="190" text-anchor="middle" font-size="17" fill="#33525c">5 LightGBM models + calibration</text>
+  <text x="440" y="214" text-anchor="middle" font-size="17" fill="#33525c">→ sepsis risk, ensemble spread</text>
+  <!-- integrity -->
+  <rect x="290" y="320" width="300" height="200" rx="14" fill="#fff4e5" stroke="#f5a524" stroke-width="2"/>
+  <text x="440" y="360" text-anchor="middle" font-size="22" font-weight="700" fill="#9a5b00">2 · Input-integrity layer</text>
+  <text x="440" y="394" text-anchor="middle" font-size="17" fill="#33525c">physiological range checks</text>
+  <text x="440" y="418" text-anchor="middle" font-size="17" fill="#33525c">blood-pressure consistency</text>
+  <text x="440" y="442" text-anchor="middle" font-size="17" fill="#33525c">jumps, coordinated shifts</text>
+  <text x="440" y="466" text-anchor="middle" font-size="17" fill="#33525c">frozen feeds (8 identical hours)</text>
+  <text x="440" y="490" text-anchor="middle" font-size="17" fill="#33525c">training-only reference statistics</text>
+  <!-- trust decision -->
+  <rect x="680" y="190" width="300" height="180" rx="14" fill="#e9eef7" stroke="#257de0" stroke-width="2"/>
+  <text x="830" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4f91">3 · Trust decision (v1)</text>
+  <text x="830" y="266" text-anchor="middle" font-size="17" fill="#33525c">HIGH → show estimate</text>
+  <text x="830" y="292" text-anchor="middle" font-size="17" fill="#33525c">REDUCED → show with warning</text>
+  <text x="830" y="318" text-anchor="middle" font-size="17" fill="#33525c">LOW → withhold estimate</text>
+  <text x="830" y="350" text-anchor="middle" font-size="16" fill="#4f6a73">warning persists 6 h after a flag</text>
+  <!-- provenance -->
+  <rect x="1060" y="150" width="320" height="260" rx="14" fill="#fbeee8" stroke="#c0562b" stroke-width="2.5"/>
+  <text x="1220" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#a3431c">4 · Provenance warning</text>
+  <text x="1220" y="216" text-anchor="middle" font-size="16" font-weight="600" fill="#a3431c">(new, pre-registered)</text>
+  <text x="1220" y="252" text-anchor="middle" font-size="17" fill="#33525c">influence horizon of each flagged</text>
+  <text x="1220" y="276" text-anchor="middle" font-size="17" fill="#33525c">value, derived from the feature code</text>
+  <text x="1220" y="312" text-anchor="middle" font-size="17" fill="#33525c">v2a: warn while it still feeds the model</text>
+  <text x="1220" y="342" text-anchor="middle" font-size="17" fill="#33525c">v2b: also withhold while an impossible</text>
+  <text x="1220" y="366" text-anchor="middle" font-size="17" fill="#33525c">value is the current input</text>
+  <text x="1220" y="396" text-anchor="middle" font-size="15" fill="#4f6a73">never changes values or predictions</text>
+  <!-- arrows -->
+  <path d="M220 255 L285 160" stroke="#4f6a73" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M220 305 L285 400" stroke="#4f6a73" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M590 150 L675 240" stroke="#4f6a73" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M590 420 L675 330" stroke="#4f6a73" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M980 280 L1055 280" stroke="#4f6a73" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="1017" y="268" text-anchor="middle" font-size="14" fill="#4f6a73">extends</text>
+</svg>

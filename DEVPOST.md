@@ -6,7 +6,7 @@ A five-model sepsis research system can still use an erroneous measurement after
 
 A chart reviewer can see a plausible risk estimate even when its inputs are wrong. The reference detector checks ranges, blood-pressure consistency, abrupt changes and other input signals. It warns or withholds without correcting the chart. Two experimental variants track flagged values through last-observed inputs, rolling statistics and lab history. One extends warnings. The other also withholds while a strongly suspect reading remains current.
 
-The [interactive replay](https://israt76.github.io/SepsisShield-AI-for-Medicine-2026/) uses invented measurements scored ahead of time by the frozen LightGBM ensemble. Inject the unit error and jump to hour 20. The original warning has expired, but the suspect temperature still affects the estimate. [Watch the demonstration](https://israt76.github.io/SepsisShield-AI-for-Medicine-2026/demo.mp4)
+The [interactive replay](https://israt76.github.io/SepsisShield-AI-for-Medicine/) uses invented measurements scored ahead of time by the frozen LightGBM ensemble. Inject the unit error and jump to hour 20. The original warning has expired, but the suspect temperature still affects the estimate. [Watch the demonstration](https://israt76.github.io/SepsisShield-AI-for-Medicine/demo.mp4)
 
 ## Evaluation
 
@@ -34,6 +34,6 @@ I would seek independent chart adjudication, freeze a new site-level evaluation,
 
 ## Attribution and reproduction
 
-Israt Jahan Aunika developed SepsisShield. The [public source and reproduction guide](https://github.com/Israt76/SepsisShield-AI-for-Medicine-2026) document prior exposure, sanitized tag reconstruction, LightGBM, scikit-learn, the Challenge scoring convention and pinned dependencies. The public history was exported after evaluation.
+Israt Jahan Aunika developed SepsisShield. The [public source and reproduction guide](https://github.com/Israt76/SepsisShield-AI-for-Medicine) document prior exposure, sanitized tag reconstruction, LightGBM, scikit-learn, the Challenge scoring convention and pinned dependencies. The public history was exported after evaluation.
 
 Data sources are [PhysioNet/CinC Challenge 2019](https://physionet.org/content/challenge-2019/1.0.0/) under CC BY 4.0 and the [eICU Collaborative Research Database Demo](https://physionet.org/content/eicu-crd-demo/2.0.1/) under [ODbL](https://physionet.org/files/eicu-crd-demo/2.0.1/LICENSE.txt).

@@ -1,6 +1,6 @@
 # SepsisShield · How long should an ICU data warning last?
 
-[Interactive synthetic replay](https://israt76.github.io/SepsisShield-AI-for-Medicine/) · [Demo video](https://youtu.be/iJJhN7SZPEk) · [Full technical report](docs/SepsisShield_technical_report.pdf) · [Study summary](docs/validation_study.pdf) · [Full results](results/study/final/REPORT.md)
+[Interactive synthetic replay](https://israt76.github.io/SepsisShield-AI-for-Medicine/) · [Demo video](https://youtu.be/0LUSsaHaybY) · [Full technical report](docs/SepsisShield_technical_report.pdf) · [Study summary](docs/validation_study.pdf) · [Full results](results/study/final/REPORT.md)
 
 One erroneous temperature can disappear from the chart while still affecting a risk estimate through last-observed values and rolling features. The replay compares a six-hour warning, a warning tied to feature history, and stricter withholding. Both sequences are invented and precomputed by the frozen five-model LightGBM pipeline. This is a retrospective research prototype.
 
